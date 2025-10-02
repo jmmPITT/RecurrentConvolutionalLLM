@@ -8,17 +8,8 @@ import math
 from datasets import load_dataset
 import random
 import os # For model saving path
-from network2 import TransformerNetwork
+from src.model.model import TransformerNetwork
 from torch.utils.checkpoint import checkpoint
-
-# Try to import your model from network.py
-# try:
-#     from network2 import TransformerNetwork
-# except ImportError:
-#     print("ERROR: Could not import TransformerNetwork from network.py.")
-#     print("Please ensure network.py is in the current directory or your PYTHONPATH.")
-#     print("The script will exit as the model definition is required.")
-#     exit()
 
 # --- Configuration ---
 VOCAB_FILE = "wikitext103_vocab.json" # As per your script
@@ -199,11 +190,8 @@ if __name__ == "__main__":
     # A robust way is: model = TransformerNetwork(beta=LEARNING_RATE, input_dims=MODEL_TOKEN_EMBEDDINGS_DIM, vocab_size_from_data=vocab_size_from_loaded_file).to(device)
     # But I will use your exact line as requested.
     model = TransformerNetwork().to(device)
-    checkpoint_path = "/home/jonathan/LLM/trained_models_wt103_batched/transformer_network_language_model30000.pth"
-    state_dict = torch.load(checkpoint_path, map_location=device)
-    model.load_state_dict(state_dict)
     
-    print(f"Model imported from network.py using its internal vocabulary settings.")
+    print(f"Model imported from src.model.model using its internal vocabulary settings.")
     if hasattr(model, 'token_embeddings_number') and model.token_embeddings_number != vocab_size_from_loaded_file:
         print(f"CRITICAL WARNING: Model's internal vocab size ({model.token_embeddings_number}) "
               f"does NOT match loaded vocab size from {VOCAB_FILE} ({vocab_size_from_loaded_file}). "

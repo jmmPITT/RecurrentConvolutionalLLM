@@ -7,15 +7,7 @@ import re
 import math
 from datasets import load_dataset
 
-# Try to import your model from network.py
-# Ensure network.py is in the same directory or accessible in your PYTHONPATH
-try:
-    from network import TransformerNetwork
-except ImportError:
-    print("ERROR: Could not import TransformerNetwork from network.py.")
-    print("Please ensure network.py is in the current directory or your PYTHONPATH.")
-    print("The script will exit as the model definition is required.")
-    exit()
+from src.model.model import TransformerNetwork
 
 # --- Configuration ---
 VOCAB_FILE = "wikitext2_vocab.json" # Output of your process_wikitext.py

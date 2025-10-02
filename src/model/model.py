@@ -6,7 +6,7 @@ import random
 from src.model.layers import ConvEncoder16x16, CustomLSTMCell0, CustomLSTMCell1, CustomLSTMCell2, CustomLSTMCell3, Expander
 from src.model.attention import TransformerBlock, TransformerBlockSCBG
 
-torch.backends.cudnn.enabled = False
+# torch.backends.cudnn.enabled = False
 
 
 class TransformerNetwork(nn.Module):
